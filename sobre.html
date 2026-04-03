@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sobre Nós | Doces e Bolos Trufados</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/index.css">
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <div class="container nav-container">
+            <a href="index.html" class="logo">
+                <img src="assets/logo.png" alt="Logo">
+                <span>Doces e Bolos Trufados</span>
+            </a>
+            <nav class="nav-links">
+                <a href="index.html">Início</a>
+                <a href="produtos.html">Produtos</a>
+                <a href="sobre.html" class="active">Sobre</a>
+            </nav>
+            <div class="nav-actions">
+                <div class="cart-icon open-cart">
+                    <i class="fa-solid fa-cart-shopping"></i>
+                    <span class="cart-count">0</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Cart Sidebar -->
+    <div id="cart-drawer" class="cart-drawer">
+        <div class="cart-header">
+            <h3>Meu Carrinho</h3>
+            <span class="close-cart">&times;</span>
+        </div>
+        <div class="cart-items">
+            <!-- Items added via JS -->
+        </div>
+        <div class="cart-footer">
+            <div class="cart-total">
+                <span>Total:</span>
+                <span id="cart-total-value">R$ 0,00</span>
+            </div>
+            <button class="btn btn-primary btn-checkout" style="width: 100%; justify-content: center;" onclick="window.location.href='checkout.html'">
+                IR PARA PAGAMENTO
+            </button>
+        </div>
+    </div>
+
+    <!-- About Section -->
+    <section class="about-hero">
+        <div class="container">
+            <h1>Nossa História</h1>
+            <p>Desde 2018, trazendo doçura e momentos inesquecíveis para a sua vida.</p>
+        </div>
+    </section>
+
+    <section class="about-content" style="padding: 5rem 0;">
+        <div class="container">
+            <div class="about-grid" style="display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center;">
+                <div class="about-text">
+                    <h2 style="font-size: 2.5rem; margin-bottom: 1.5rem;">Feito com Amor e Ingredientes Nobres</h2>
+                    <p style="margin-bottom: 1rem; color: var(--text-muted);">A Doces e Bolos Trufados nasceu de um sonho em transformar simples sobremesas em experiências sensoriais únicas. Utilizamos apenas chocolates de alta qualidade e frutas selecionadas.</p>
+                    <p style="color: var(--text-muted);">Nossa missão é proporcionar a maior e melhor sensação ao consumir um doce artesanal, feito com carinho e dedicação em cada detalhe.</p>
+                </div>
+                <div class="about-image">
+                    <img src="assets/hero-bg.png" alt="Nossos Doce" style="width: 100%; border-radius: 20px; box-shadow: var(--shadow-lg);">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Footer -->
+    <footer class="main-footer">
+        <div class="container footer-grid">
+            <div class="footer-brand">
+                <a href="#" class="logo">
+                    <img src="assets/logo.png" alt="Logo">
+                    <span>Doces e Bolos Trufados</span>
+                </a>
+                <p>Sua sobremesa feita com ingredientes naturais e nobres, para que você possa experimentar a maior e melhor sensação ao consumir!</p>
+            </div>
+            <div class="footer-col">
+                <h4>NAVEGAÇÃO</h4>
+                <ul>
+                    <li><a href="index.html">Início</a></li>
+                    <li><a href="produtos.html">Produtos</a></li>
+                    <li><a href="sobre.html">Sobre</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>CONTATO</h4>
+                <div class="footer-contact">
+                    <div class="contact-item">
+                        <i class="fa-solid fa-phone"></i>
+                        <span>(21) 99529-5723</span>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h4>REDES SOCIAIS</h4>
+                <div class="social-links">
+                    <a href="#"><i class="fa-brands fa-whatsapp"></i></a>
+                    <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+</body>
+</html>

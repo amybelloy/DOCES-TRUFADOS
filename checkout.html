@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Finalizar Pedido | Doces e Bolos Trufados</title>
+    <meta name="description" content="Finalize seu pedido de doces artesanais com entrega ou retirada.">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/index.css">
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <div class="container nav-container">
+            <a href="index.html" class="logo">
+                <img src="assets/logo.png" alt="Logo Doces e Bolos Trufados">
+                <span>Doces e Bolos Trufados</span>
+            </a>
+            <nav class="nav-links">
+                <a href="index.html">Início</a>
+                <a href="produtos.html">Produtos</a>
+                <a href="sobre.html">Sobre</a>
+            </nav>
+            <div class="nav-actions">
+                <a href="carrinho.html" class="cart-icon" id="cart-icon-header">
+                    <i class="fa-solid fa-cart-shopping"></i>
+                    <span class="cart-count">0</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main style="padding-top: 120px; padding-bottom: 5rem;">
+        <div class="container">
+            <div style="margin-bottom: 2rem;">
+                <a href="carrinho.html" class="back-link"><i class="fa-solid fa-arrow-left"></i> Voltar ao Carrinho</a>
+                <h1 style="margin-top: 1rem; font-size: 2.25rem;">Finalizar Pedido</h1>
+            </div>
+
+            <!-- Checkout Layout -->
+            <div class="checkout-layout">
+
+                <!-- LEFT COLUMN -->
+                <div class="checkout-left-col">
+
+                    <!-- ① Resumo do Carrinho -->
+                    <div class="checkout-section" id="section-cart-summary">
+                        <h3 class="section-title">
+                            <i class="fa-solid fa-basket-shopping"></i> Carrinho
+                            <a href="carrinho.html" class="section-link">+ Adicionar itens</a>
+                        </h3>
+                        <div id="checkout-items-list"></div>
+
+                        <!-- Cupom -->
+                        <div class="coupon-row">
+                            <input type="text" id="coupon-input" placeholder="Cupom de desconto" class="form-input">
+                            <button class="btn btn-primary" id="btn-apply-coupon" onclick="applyCoupon()">Aplicar</button>
+                        </div>
+
+                        <!-- Totais -->
+                        <div class="totals-block">
+                            <div class="summary-row">
+                                <span>Subtotal do pedido:</span>
+                                <span id="co-subtotal">R$ 0,00</span>
+                            </div>
+                            <div class="summary-row" id="delivery-fee-row">
+                                <span id="fee-label">Taxa de entrega:</span>
+                                <span id="co-fee">R$ 0,00</span>
+                            </div>
+                            <div class="summary-row" id="credit-fee-row" style="display:none;">
+                                <span>Acréscimo crédito (6%):</span>
+                                <span id="co-credit-fee">R$ 0,00</span>
+                            </div>
+                            <div class="summary-row total-row">
+                                <span>Total:</span>
+                                <span id="co-total" class="price">R$ 0,00</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ② Tipo de Pedido -->
+                    <div class="checkout-section">
+                        <h3 class="section-title"><i class="fa-solid fa-truck"></i> Tipo de pedido</h3>
+                        <div class="options-grid">
+                            <label class="option-card" id="opt-delivery">
+                                <input type="radio" name="order-type" value="delivery" id="radio-delivery" onchange="onOrderTypeChange()">
+                                <div class="option-content">
+                                    <span class="option-icon">🚚</span>
+                                    <span>Delivery</span>
+                                </div>
+                            </label>
+                            <label class="option-card" id="opt-retirada">
+                                <input type="radio" name="order-type" value="retirada" id="radio-retirada" onchange="onOrderTypeChange()">
+                                <div class="option-content">
+                                    <span class="option-icon">🏠</span>
+                                    <span>Retirada</span>
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- ③ Dados do Cliente -->
+                    <div class="checkout-section">
+                        <h3 class="section-title"><i class="fa-solid fa-user"></i> Seus dados</h3>
+                        <div class="form-grid">
+                            <div class="form-group full">
+                                <label for="f-name">Nome completo *</label>
+                                <input type="text" id="f-name" class="form-input" placeholder="Seu nome">
+                            </div>
+                            <div class="form-group">
+                                <label for="f-phone">Telefone / WhatsApp *</label>
+                                <input type="tel" id="f-phone" class="form-input" placeholder="(00) 00000-0000" maxlength="15" oninput="maskPhone(this)">
+                            </div>
+                            <div class="form-group">
+                                <label for="f-email">E-mail *</label>
+                                <input type="email" id="f-email" class="form-input" placeholder="seuemail@email.com">
+                            </div>
+                            <div class="form-group">
+                                <label for="f-cpf">CPF (opcional)</label>
+                                <input type="text" id="f-cpf" class="form-input" placeholder="000.000.000-00" maxlength="14" oninput="maskCPF(this)">
+                            </div>
+                            <div class="form-group full">
+                                <label for="f-obs">Observações sobre o pedido</label>
+                                <textarea id="f-obs" class="form-input" rows="3" placeholder="Ex: caprichar no recheio, sem canela..."></textarea>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ④ Endereço (só para Delivery) -->
+                    <div class="checkout-section" id="address-section" style="display:none;">
+                        <h3 class="section-title"><i class="fa-solid fa-location-dot"></i> Endereço de entrega</h3>
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="f-cep">CEP *</label>
+                                <input type="text" id="f-cep" class="form-input" placeholder="00000-000" maxlength="9" oninput="maskCEP(this)">
+                            </div>
+                            <div class="form-group">
+                                <label for="f-numero">Número *</label>
+                                <input type="text" id="f-numero" class="form-input" placeholder="123">
+                            </div>
+                            <div class="form-group full">
+                                <label for="f-rua">Rua *</label>
+                                <input type="text" id="f-rua" class="form-input" placeholder="Nome da rua">
+                            </div>
+                            <div class="form-group">
+                                <label for="f-complemento">Complemento</label>
+                                <input type="text" id="f-complemento" class="form-input" placeholder="Apto, bloco...">
+                            </div>
+                            <div class="form-group">
+                                <label for="f-bairro">Bairro *</label>
+                                <input type="text" id="f-bairro" class="form-input" placeholder="Seu bairro">
+                            </div>
+                            <div class="form-group">
+                                <label for="f-cidade">Cidade *</label>
+                                <input type="text" id="f-cidade" class="form-input" placeholder="Sua cidade">
+                            </div>
+                            <div class="form-group full">
+                                <label for="f-referencia">Ponto de referência</label>
+                                <input type="text" id="f-referencia" class="form-input" placeholder="Ex: próximo ao mercado X">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ⑤ Forma de Pagamento -->
+                    <div class="checkout-section">
+                        <h3 class="section-title"><i class="fa-solid fa-credit-card"></i> Forma de pagamento</h3>
+                        <div class="options-grid payment-grid">
+                            <label class="option-card" id="opt-dinheiro">
+                                <input type="radio" name="payment" value="dinheiro" onchange="onPaymentChange()">
+                                <div class="option-content"><span class="option-icon">💵</span><span>Dinheiro</span></div>
+                            </label>
+                            <label class="option-card" id="opt-pix">
+                                <input type="radio" name="payment" value="pix" onchange="onPaymentChange()">
+                                <div class="option-content"><span class="option-icon">💠</span><span>PIX</span></div>
+                            </label>
+                            <label class="option-card" id="opt-debito">
+                                <input type="radio" name="payment" value="debito" onchange="onPaymentChange()">
+                                <div class="option-content"><span class="option-icon">💳</span><span>Débito<br><small>Maquininha</small></span></div>
+                            </label>
+                            <label class="option-card" id="opt-credito">
+                                <input type="radio" name="payment" value="credito" onchange="onPaymentChange()">
+                                <div class="option-content"><span class="option-icon">💳</span><span>Crédito<br><small>Maquininha (+6%)</small></span></div>
+                            </label>
+                        </div>
+
+                        <!-- PIX Info -->
+                        <div class="payment-info-box pix-box" id="pix-box" style="display:none;">
+                            <p class="info-label"><i class="fa-solid fa-circle-info"></i> Chave PIX da loja:</p>
+                            <div class="pix-key-row">
+                                <span class="pix-key" id="pix-key-display"></span>
+                                <button class="copy-btn" onclick="copyPix()"><i class="fa-solid fa-copy"></i> Copiar</button>
+                            </div>
+                            <p class="info-hint">A chave será confirmada pelo WhatsApp após o envio.</p>
+                        </div>
+
+                        <!-- Troco (Dinheiro) -->
+                        <div class="payment-info-box" id="troco-box" style="display:none;">
+                            <label for="f-troco"><i class="fa-solid fa-coins"></i> Precisa de troco para quanto?</label>
+                            <input type="text" id="f-troco" class="form-input" style="margin-top:0.5rem;" placeholder="Ex: R$ 50,00">
+                        </div>
+
+                        <!-- Maquininha info -->
+                        <div class="payment-info-box" id="maquininha-box" style="display:none;">
+                            <p><i class="fa-solid fa-circle-info"></i> Pagamento realizado na entrega com maquininha.</p>
+                        </div>
+                    </div>
+
+                    <!-- ⑥ Botão Finalizar -->
+                    <button class="btn btn-primary btn-finalizar" id="btn-finish" onclick="finishOrder()">
+                        Finalizar Compra <i class="fa-brands fa-whatsapp"></i>
+                    </button>
+
+                    <!-- Mensagem de Sucesso -->
+                    <div class="success-banner" id="success-banner" style="display:none;">
+                        <i class="fa-solid fa-circle-check"></i>
+                        <div>
+                            <strong>Pedido enviado com sucesso!</strong>
+                            <p>Você será redirecionado para o WhatsApp. Aguarde nossa confirmação! 🎉</p>
+                        </div>
+                    </div>
+
+                    <!-- Mensagem de Erro -->
+                    <div class="error-banner" id="error-banner" style="display:none;">
+                        <i class="fa-solid fa-triangle-exclamation"></i>
+                        <span id="error-message">Preencha todos os campos obrigatórios.</span>
+                    </div>
+
+                </div><!-- end left col -->
+
+                <!-- RIGHT COLUMN – sticky summary -->
+                <div class="checkout-right-col">
+                    <div class="sticky-summary sidebar-card">
+                        <h3 style="margin-bottom:1.25rem;">Resumo do Pedido</h3>
+                        <div id="sidebar-items"></div>
+                        <div class="summary-divider"></div>
+                        <div class="summary-row">
+                            <span>Subtotal</span>
+                            <span id="sb-subtotal">R$ 0,00</span>
+                        </div>
+                        <div class="summary-row" id="sb-fee-row">
+                            <span>Frete</span>
+                            <span id="sb-fee">Calcular no checkout</span>
+                        </div>
+                        <div class="summary-row total-row" style="margin-top:0.75rem;">
+                            <span>Total</span>
+                            <span id="sb-total" class="price">R$ 0,00</span>
+                        </div>
+                        <button class="btn btn-primary" style="width:100%;margin-top:1.5rem;" onclick="finishOrder()">
+                            Finalizar Compra <i class="fa-brands fa-whatsapp"></i>
+                        </button>
+                        <a href="carrinho.html" class="btn btn-secondary" style="width:100%;margin-top:0.75rem;text-decoration:none;text-align:center;color:var(--primary);">
+                            Voltar ao Carrinho
+                        </a>
+                    </div>
+                </div><!-- end right col -->
+
+            </div><!-- end checkout-layout -->
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="main-footer">
+        <div class="container footer-grid">
+            <div class="footer-brand">
+                <a href="index.html" class="logo">
+                    <img src="assets/logo.png" alt="Logo">
+                    <span>Doces e Bolos Trufados</span>
+                </a>
+                <p>Sua sobremesa feita com ingredientes naturais e nobres, para que você possa experimentar a maior e melhor sensação ao consumir!</p>
+            </div>
+            <div class="footer-col">
+                <h4>NAVEGAÇÃO</h4>
+                <ul>
+                    <li><a href="index.html">Início</a></li>
+                    <li><a href="produtos.html">Produtos</a></li>
+                    <li><a href="sobre.html">Sobre</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>CONTATO</h4>
+                <div class="footer-contact">
+                    <div class="contact-item">
+                        <i class="fa-solid fa-phone"></i>
+                        <span>(21) 99529-5723</span>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h4>REDES SOCIAIS</h4>
+                <div class="social-links">
+                    <a href="#"><i class="fa-brands fa-whatsapp"></i></a>
+                    <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!--
+    ═══════════════════════════════════════════════
+    EMAILJS — Para ativar o envio de e-mail:
+    1. Crie conta em https://www.emailjs.com
+    2. Crie um Service → copie o SERVICE_ID
+    3. Crie um Template → copie o TEMPLATE_ID
+    4. Copie sua PUBLIC KEY no painel
+    5. Substitua os valores em cart.js nas constantes:
+       EMAILJS_PUBLIC_KEY, EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID
+    ═══════════════════════════════════════════════
+    -->
+    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+    <script src="js/cart.js"></script>
+</body>
+</html>

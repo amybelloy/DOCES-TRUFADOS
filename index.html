@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Doces e Bolos Trufados | Sua sobremesa artesanal</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/index.css">
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <div class="container nav-container">
+            <a href="index.html" class="logo">
+                <img src="assets/logo.png" alt="Logo">
+                <span>Doces e Bolos Trufados</span>
+            </a>
+            <nav class="nav-links">
+                <a href="index.html" class="active">Início</a>
+                <a href="produtos.html">Produtos</a>
+                <a href="sobre.html">Sobre</a>
+            </nav>
+            <div class="nav-actions">
+                <div class="cart-icon open-cart">
+                    <i class="fa-solid fa-cart-shopping"></i>
+                    <span class="cart-count">0</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-bg">
+            <img src="assets/hero-bg.png" alt="Bombons Trufados">
+        </div>
+        <div class="container hero-content">
+            <div class="hero-badge">
+                <img src="assets/logo.png" alt="" style="height: 20px;">
+                <i class="fa-solid fa-star"></i> 5.0
+                <span class="status"></span> Aberto!
+            </div>
+            <h1>Doces e Bolos Trufados</h1>
+            <p>Sua sobremesa feita com ingredientes naturais e nobres. Experimente a maior e melhor sensação ao consumir!</p>
+            <div class="hero-btns">
+                <a href="produtos.html" class="btn btn-primary">Ver Produtos <i class="fa-solid fa-arrow-right"></i></a>
+                <a href="https://wa.me/5521995295723" target="_blank" class="btn btn-secondary"><i class="fa-brands fa-whatsapp"></i> WhatsApp</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Categories Section -->
+    <section class="categories">
+        <div class="container">
+            <div class="section-title">
+                <h2>Nossas Categorias</h2>
+            </div>
+            <div class="category-filters">
+                <button class="filter-btn active" data-category="todos">Todos</button>
+                <button class="filter-btn" data-category="trufados-supreme">Trufado's Supreme</button>
+                <button class="filter-btn" data-category="edicao-especial">Edição Especial</button>
+                <button class="filter-btn" data-category="especial-verao">Especial de Verão</button>
+                <button class="filter-btn" data-category="trufados-tradicionais">Trufado's Tradicionais</button>
+                <button class="filter-btn" data-category="trufados-recheados">Trufado's Recheados</button>
+                <button class="filter-btn" data-category="trufados-premium">Trufado's Premium</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Highlights Section -->
+    <section class="highlights">
+        <div class="container">
+            <div class="section-title" style="display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #eee; padding-bottom: 1rem; text-align: left;">
+                <h2 style="margin: 0;">Destaques</h2>
+                <a href="produtos.html" style="color: var(--primary); font-weight: 600;">Ver todos <i class="fa-solid fa-chevron-right"></i></a>
+            </div>
+            <div class="product-grid" style="margin-top: 3rem;">
+                <!-- Products will be injected by main.js -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Footer -->
+    <section class="features-footer">
+        <div class="container features-grid">
+            <div class="feature-item">
+                <i class="fa-solid fa-chocolate-bar"></i>
+                <h4>Ingredientes Nobres</h4>
+                <p>Feito com os melhores ingredientes naturais</p>
+            </div>
+            <div class="feature-item">
+                <i class="fa-solid fa-rocket"></i>
+                <h4>Entrega Rápida</h4>
+                <p>Receba seus trufados fresquinhos</p>
+            </div>
+            <div class="feature-item">
+                <i class="fa-solid fa-heart"></i>
+                <h4>Feito com Amor</h4>
+                <p>Cada peça é preparada artesanalmente</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Footer -->
+    <footer class="main-footer">
+        <div class="container footer-grid">
+            <div class="footer-brand">
+                <a href="#" class="logo">
+                    <img src="assets/logo.png" alt="Logo">
+                    <span>Doces e Bolos Trufados</span>
+                </a>
+                <p>Sua sobremesa feita com ingredientes naturais e nobres, para que você possa experimentar a maior e melhor sensação ao consumir!</p>
+            </div>
+            <div class="footer-col">
+                <h4>NAVEGAÇÃO</h4>
+                <ul>
+                    <li><a href="index.html">Início</a></li>
+                    <li><a href="produtos.html">Produtos</a></li>
+                    <li><a href="sobre.html">Sobre</a></li>
+                    <li><a href="#" class="open-cart">Carrinho</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>CONTATO</h4>
+                <div class="footer-contact">
+                    <div class="contact-item">
+                        <i class="fa-solid fa-phone"></i>
+                        <span>(21) 99529-5723</span>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fa-solid fa-envelope"></i>
+                        <span>contato@docesebolostrufados.com</span>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fa-solid fa-location-dot"></i>
+                        <span>Rio de Janeiro, RJ</span>
+                    </div>
+                </div>
+                <div class="social-links">
+                    <a href="#"><i class="fa-brands fa-whatsapp"></i></a>
+                    <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h4>REDES SOCIAIS</h4>
+                <div class="footer-hours">
+                    <div class="hours-title">
+                        <i class="fa-solid fa-clock"></i> Horário de funcionamento
+                    </div>
+                    <div class="hours-time">11:00 — 18:59</div>
+                </div>
+            </div>
+        </div>
+        <div class="container footer-bottom">
+            <p>&copy; 2026 Doces e Bolos Trufados. Todos os direitos reservados.</p>
+            <div class="footer-legal">
+                <a href="#">Termos de Uso</a> &nbsp; | &nbsp; <a href="#">Política de Privacidade</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Cart Drawer -->
+    <div id="cart-drawer">
+        <div class="cart-header">
+            <h3>Meu Carrinho</h3>
+            <span class="close-cart">&times;</span>
+        </div>
+        <div class="cart-items">
+            <!-- Cart items injected by main.js -->
+        </div>
+        <div class="cart-footer">
+            <div class="cart-total">
+                <span>Total:</span>
+                <span id="cart-total-value">R$ 0,00</span>
+            </div>
+            <button class="btn btn-primary btn-checkout" style="width: 100%; justify-content: center;" onclick="window.location.href='checkout.html'">
+                IR PARA PAGAMENTO
+            </button>
+        </div>
+    </div>
+
+    <script src="js/main.js"></script>
+</body>
+</html>

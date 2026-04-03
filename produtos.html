@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nossos Produtos | Doces e Bolos Trufados</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/index.css">
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <div class="container nav-container">
+            <a href="index.html" class="logo">
+                <img src="assets/logo.png" alt="Logo">
+                <span>Doces e Bolos Trufados</span>
+            </a>
+            <nav class="nav-links">
+                <a href="index.html">Início</a>
+                <a href="produtos.html" class="active">Produtos</a>
+                <a href="sobre.html">Sobre</a>
+            </nav>
+            <div class="nav-actions">
+                <div class="cart-icon open-cart">
+                    <i class="fa-solid fa-cart-shopping"></i>
+                    <span class="cart-count">0</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main style="padding-top: 120px;">
+        <div class="container">
+            <div class="section-title" style="text-align: left; margin-bottom: 2rem;">
+                <h2>Nossos Produtos</h2>
+            </div>
+
+            <!-- Search Bar -->
+            <div class="search-container" style="margin-bottom: 2.5rem; position: relative;">
+                <input type="text" id="product-search" placeholder="Buscar produto..." style="width: 100%; padding: 1rem 1.5rem 1rem 3rem; border-radius: 12px; border: 1px solid #e5e7eb; font-family: inherit; font-size: 1rem; outline: none; transition: var(--transition);">
+                <i class="fa-solid fa-magnifying-glass" style="position: absolute; left: 1.25rem; top: 1.1rem; color: var(--text-muted);"></i>
+            </div>
+
+            <!-- Categories -->
+            <div class="category-filters" style="justify-content: flex-start; margin-bottom: 3rem;">
+                <button class="filter-btn active" data-category="todos">Todos</button>
+                <button class="filter-btn" data-category="trufados-supreme">Trufado's Supreme</button>
+                <button class="filter-btn" data-category="edicao-especial">Edição Especial</button>
+                <button class="filter-btn" data-category="especial-verao">Especial de Verão</button>
+                <button class="filter-btn" data-category="trufados-tradicionais">Trufado's Tradicionais</button>
+                <button class="filter-btn" data-category="trufados-recheados">Trufado's Recheados</button>
+                <button class="filter-btn" data-category="trufados-premium">Trufado's Premium</button>
+            </div>
+
+            <!-- Product Grid -->
+            <div class="product-grid">
+                <!-- Products will be injected by main.js -->
+            </div>
+        </div>
+    </main>
+
+    <!-- Main Footer -->
+    <footer class="main-footer" style="margin-top: 5rem;">
+        <div class="container footer-grid">
+            <div class="footer-brand">
+                <a href="#" class="logo">
+                    <img src="assets/logo.png" alt="Logo">
+                    <span>Doces e Bolos Trufados</span>
+                </a>
+                <p>Sua sobremesa feita com ingredientes naturais e nobres, para que você possa experimentar a maior e melhor sensação ao consumir!</p>
+            </div>
+            <div class="footer-col">
+                <h4>NAVEGAÇÃO</h4>
+                <ul>
+                    <li><a href="index.html">Início</a></li>
+                    <li><a href="produtos.html">Produtos</a></li>
+                    <li><a href="sobre.html">Sobre</a></li>
+                    <li><a href="#" class="open-cart">Carrinho</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>CONTATO</h4>
+                <div class="footer-contact">
+                    <div class="contact-item">
+                        <i class="fa-solid fa-phone"></i>
+                        <span>(21) 99529-5723</span>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fa-solid fa-envelope"></i>
+                        <span>contato@docesebolostrufados.com</span>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h4>REDES SOCIAIS</h4>
+                <div class="social-links">
+                    <a href="#"><i class="fa-brands fa-whatsapp"></i></a>
+                    <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Cart Drawer -->
+    <div id="cart-drawer">
+        <div class="cart-header">
+            <h3>Meu Carrinho</h3>
+            <span class="close-cart">&times;</span>
+        </div>
+        <div class="cart-items"></div>
+        <div class="cart-footer">
+            <div class="cart-total">
+                <span>Total:</span>
+                <span id="cart-total-value">R$ 0,00</span>
+            </div>
+            <button class="btn btn-primary btn-checkout" style="width: 100%; justify-content: center;" onclick="window.location.href='checkout.html'">
+                IR PARA PAGAMENTO
+            </button>
+        </div>
+    </div>
+
+    <script src="js/main.js"></script>
+    <script>
+        // Local search logic
+        const searchInput = document.getElementById('product-search');
+        if (searchInput) {
+            searchInput.addEventListener('input', (e) => {
+                const term = e.target.value.toLowerCase();
+                const filtered = products.filter(p => 
+                    p.name.toLowerCase().includes(term) || 
+                    p.description.toLowerCase().includes(term)
+                );
+                renderProducts(filtered);
+            });
+        }
+    </script>
+</body>
+</html>
