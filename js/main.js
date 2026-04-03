@@ -1,11 +1,11 @@
 // Data structure for products
 const products = [
-    { id: 1, name: "Supreme Coffee ☕", price: 9.00, category: "trufados-supreme", badge: "Novidade!", description: "Feito especialmente para quem ama Café, o ouro do nosso Brasil! Recheado com ganache cremosa.", image: "assets/product-1.png" },
-    { id: 2, name: "Pink Lemonade", price: 9.00, category: "especial-verao", badge: "Novidade!", description: "A refrescância do limão Haiti combinada com a geléia artesanal de morango.", image: "assets/product-1.png" },
-    { id: 3, name: "Sonho de Valsa", price: 9.00, category: "trufados-recheados", badge: "Novidade!", description: "Releitura do bombom mais amado, em forma de geladinho! Totalmente cremoso.", image: "assets/product-1.png" },
-    { id: 4, name: "Trufado de Abacaxi ao Vinho", price: 15.00, category: "trufados-tradicionais", badge: "+18 Novidade!", description: "Casquinha crocante de chocolate branco com a geleia artesanal de abacaxi ao vinho.", image: "assets/product-1.png" },
-    { id: 5, name: "Maracujá Trufado", price: 13.00, category: "trufados-premium", badge: "Novidade!", description: "Com casquinha super crocante de chocolate meio amargo e base feita com fruta natura.", image: "assets/product-1.png" },
-    { id: 6, name: "Trufado de Ninho com Avelã", price: 15.00, category: "trufados-recheados", badge: "Novidade!", description: "Casquinha crocante de chocolate meio amargo, uma combinação que não tem erro.", image: "assets/product-1.png" }
+    { id: 1, name: "Supreme Coffee ☕", price: 9.00, category: "trufados-supreme", badge: "Novidade!", description: "Feito especialmente para quem ama Café, o ouro do nosso Brasil! Recheado com ganache cremosa.", image: "assets/product-coffee.png" },
+    { id: 2, name: "Pink Lemonade", price: 9.00, category: "especial-verao", badge: "Novidade!", description: "A refrescância do limão Haiti combinada com a geléia artesanal de morango.", image: "assets/product-pink-lemonade.png" },
+    { id: 3, name: "Sonho de Valsa", price: 9.00, category: "trufados-recheados", badge: "Novidade!", description: "Releitura do bombom mais amado, em forma de geladinho! Totalmente cremoso.", image: "assets/product-sonho-de-valsa.png" },
+    { id: 4, name: "Trufado de Abacaxi ao Vinho", price: 15.00, category: "trufados-tradicionais", badge: "+18 Novidade!", description: "Casquinha crocante de chocolate branco com a geleia artesanal de abacaxi ao vinho.", image: "assets/product-abacaxi-vinho.png" },
+    { id: 5, name: "Maracujá Trufado", price: 13.00, category: "trufados-premium", badge: "Novidade!", description: "Com casquinha super crocante de chocolate meio amargo e base feita com fruta natura.", image: "assets/product-maracuja.png" },
+    { id: 6, name: "Trufado de Ninho com Avelã", price: 15.00, category: "trufados-recheados", badge: "Novidade!", description: "Casquinha crocante de chocolate meio amargo, uma combinação que não tem erro.", image: "assets/product-ninho-avela.png" }
 ];
 
 // Constants

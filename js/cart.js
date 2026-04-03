@@ -34,12 +34,12 @@ const EMAIL_ENABLED        = false; // Mude para TRUE quando configurar o EmailJ
 //  Produtos de exemplo (estrutura de dados)
 // ─────────────────────────────────────────────
 const PRODUCTS = [
-    { id: 1, name: 'Supreme Coffee ☕',        price: 9.00,  category: 'trufados-supreme',      badge: 'Novidade!',      description: 'Feito para quem ama Café! Recheado com ganache cremosa.',         image: 'assets/product-1.png' },
-    { id: 2, name: 'Pink Lemonade',             price: 9.00,  category: 'especial-verao',         badge: 'Novidade!',      description: 'Limão Haiti com geléia artesanal de morango.',                   image: 'assets/product-1.png' },
-    { id: 3, name: 'Sonho de Valsa',            price: 9.00,  category: 'trufados-recheados',     badge: 'Novidade!',      description: 'Releitura do bombom mais amado, totalmente cremoso.',            image: 'assets/product-1.png' },
-    { id: 4, name: 'Trufado Abacaxi ao Vinho', price: 15.00, category: 'trufados-tradicionais',  badge: '+18 Novidade!',  description: 'Casquinha de chocolate branco com geleia de abacaxi ao vinho.', image: 'assets/product-1.png' },
-    { id: 5, name: 'Maracujá Trufado',          price: 13.00, category: 'trufados-premium',       badge: 'Novidade!',      description: 'Casquinha crocante de chocolate meio amargo com fruta natural.',  image: 'assets/product-1.png' },
-    { id: 6, name: 'Trufado Ninho + Avelã',    price: 15.00, category: 'trufados-recheados',     badge: 'Novidade!',      description: 'Chocolate meio amargo com Ninho e avelã — combinação perfeita.',  image: 'assets/product-1.png' },
+    { id: 1, name: 'Supreme Coffee ☕',        price: 9.00,  category: 'trufados-supreme',      badge: 'Novidade!',      description: 'Feito para quem ama Café! Recheado com ganache cremosa.',         image: 'assets/product-coffee.png' },
+    { id: 2, name: 'Pink Lemonade',             price: 9.00,  category: 'especial-verao',         badge: 'Novidade!',      description: 'Limão Haiti com geléia artesanal de morango.',                   image: 'assets/product-pink-lemonade.png' },
+    { id: 3, name: 'Sonho de Valsa',            price: 9.00,  category: 'trufados-recheados',     badge: 'Novidade!',      description: 'Releitura do bombom mais amado, totalmente cremoso.',            image: 'assets/product-sonho-de-valsa.png' },
+    { id: 4, name: 'Trufado Abacaxi ao Vinho', price: 15.00, category: 'trufados-tradicionais',  badge: '+18 Novidade!',  description: 'Casquinha de chocolate branco com geleia de abacaxi ao vinho.', image: 'assets/product-abacaxi-vinho.png' },
+    { id: 5, name: 'Maracujá Trufado',          price: 13.00, category: 'trufados-premium',       badge: 'Novidade!',      description: 'Casquinha crocante de chocolate meio amargo com fruta natural.',  image: 'assets/product-maracuja.png' },
+    { id: 6, name: 'Trufado Ninho + Avelã',    price: 15.00, category: 'trufados-recheados',     badge: 'Novidade!',      description: 'Chocolate meio amargo com Ninho e avelã — combinação perfeita.',  image: 'assets/product-ninho-avela.png' },
 ];
 
 // ═══════════════════════════════════════════════
