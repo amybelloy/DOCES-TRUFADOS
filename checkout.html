@@ -58,6 +58,7 @@
                             <input type="text" id="coupon-input" placeholder="Cupom de desconto" class="form-input">
                             <button class="btn btn-primary" id="btn-apply-coupon" onclick="applyCoupon()">Aplicar</button>
                         </div>
+                        <div id="coupon-feedback" style="font-size: 0.85rem; margin-top: -0.5rem; margin-bottom: 1rem; min-height: 1.25rem;"></div>
 
                         <!-- Totais -->
                         <div class="totals-block">
@@ -183,6 +184,10 @@
                                 <input type="radio" name="payment" value="credito" onchange="onPaymentChange()">
                                 <div class="option-content"><span class="option-icon">💳</span><span>Crédito<br><small>Maquininha (+6%)</small></span></div>
                             </label>
+                            <label class="option-card" id="opt-pagseguro">
+                                <input type="radio" name="payment" value="pagseguro" onchange="onPaymentChange()">
+                                <div class="option-content"><span class="option-icon">🔗</span><span>PagSeguro<br><small>Cartão Online</small></span></div>
+                            </label>
                         </div>
 
                         <!-- PIX Info -->
@@ -204,6 +209,11 @@
                         <!-- Maquininha info -->
                         <div class="payment-info-box" id="maquininha-box" style="display:none;">
                             <p><i class="fa-solid fa-circle-info"></i> Pagamento realizado na entrega com maquininha.</p>
+                        </div>
+
+                        <!-- PagSeguro info -->
+                        <div class="payment-info-box" id="pagseguro-box" style="display:none;">
+                            <p><i class="fa-solid fa-circle-info"></i> Após finalizar, você receberá o link para pagamento via PagSeguro.</p>
                         </div>
                     </div>
 

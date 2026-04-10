@@ -21,6 +21,16 @@ const DELIVERY_FEE = 4.00;
 // 💳 Percentual do acréscimo de crédito (0.06 = 6%)
 const CREDIT_FEE_PERCENT = 0.06;
 
+// 🔗 Link de pagamento PagSeguro
+const PAGSEGURO_LINK = 'https://pag.ae/81Eo2Fquo';
+
+// 🎫 Cupons de desconto
+const COUPONS = {
+    '075923': 0.05, // 5%
+    '075921': 0.10, // 10%
+    '99234': 0.15   // 15%
+};
+
 // ─────────────────────────────────────────────
 //  EMAILJS — substitua pelos seus dados reais
 //  Crie conta grátis em https://www.emailjs.com
@@ -47,6 +57,9 @@ const PRODUCTS = [
 // ═══════════════════════════════════════════════
 const CART_KEY = 'doces_trufados_cart';
 let cart = loadCart();
+let currentDiscount = 0;
+let appliedCoupon = '';
+let currentOrderId = '';
 
 // ═══════════════════════════════════════════════
 //  INICIALIZAÇÃO
@@ -261,8 +274,18 @@ function initCheckout() {
     const pixDisplay = document.getElementById('pix-key-display');
     if (pixDisplay) pixDisplay.textContent = PIX_KEY;
 
+    // Gera o número do pedido
+    if (!currentOrderId) currentOrderId = generateOrderId();
+
     renderCheckoutItems();
     updateCheckoutTotals();
+}
+
+/** Gera um ID único para o pedido */
+function generateOrderId() {
+    const timestamp = Date.now().toString().slice(-4);
+    const random = Math.floor(Math.random() * 1000).toString().padStart(3, '0');
+    return `TRUFA-${timestamp}-${random}`;
 }
 
 function renderCheckoutItems() {
@@ -293,7 +316,10 @@ function updateCheckoutTotals() {
     const payment     = document.querySelector('input[name="payment"]:checked')?.value || '';
 
     const fee         = orderType === 'delivery' ? DELIVERY_FEE : 0;
-    let total         = subtotal + fee;
+    
+    // Calcula desconto do cupom
+    const discountAmount = subtotal * currentDiscount;
+    let total         = subtotal - discountAmount + fee;
     let creditFee     = 0;
 
     if (payment === 'credito') {
@@ -307,6 +333,17 @@ function updateCheckoutTotals() {
     setEl('co-fee', fee > 0 ? `R$ ${fmt(fee)}` : 'Grátis');
     setEl('co-total', `R$ ${fmt(total)}`);
     setEl('co-credit-fee', `R$ ${fmt(creditFee)}`);
+
+    // Feedback do cupom
+    const couponFeedback = document.getElementById('coupon-feedback');
+    if (couponFeedback) {
+        if (currentDiscount > 0) {
+            couponFeedback.textContent = `Cupom ${appliedCoupon} aplicado: -R$ ${fmt(discountAmount)} (${currentDiscount * 100}%)`;
+            couponFeedback.style.color = '#27ae60';
+        } else {
+            couponFeedback.textContent = '';
+        }
+    }
 
     // Coluna lateral
     setEl('sb-subtotal', `R$ ${fmt(subtotal)}`);
@@ -343,10 +380,11 @@ function onPaymentChange() {
     const show = id => { const el = document.getElementById(id); if (el) el.style.display = 'block'; };
     const hide = id => { const el = document.getElementById(id); if (el) el.style.display = 'none'; };
 
-    hide('pix-box'); hide('troco-box'); hide('maquininha-box');
+    hide('pix-box'); hide('troco-box'); hide('maquininha-box'); hide('pagseguro-box');
     if (pay === 'pix')      show('pix-box');
     if (pay === 'dinheiro') show('troco-box');
     if (pay === 'debito' || pay === 'credito') show('maquininha-box');
+    if (pay === 'pagseguro') show('pagseguro-box');
 
     // Highlight do card selecionado
     document.querySelectorAll('input[name="payment"]').forEach(r => {
@@ -360,16 +398,18 @@ function onPaymentChange() {
 //  CUPOM
 // ═══════════════════════════════════════════════
 function applyCoupon() {
-    const code = document.getElementById('coupon-input')?.value.trim().toUpperCase();
-    // Adicione seus cupons aqui:
-    const COUPONS = {
-        'DOCE10': 0.10,  // 10% desconto
-        'TRUFADO5': 0.05 // 5% desconto
-    };
+    const input = document.getElementById('coupon-input');
+    const code = input?.value.trim().toUpperCase();
+    
     if (COUPONS[code]) {
-        alert(`Cupom "${code}" aplicado! ${COUPONS[code] * 100}% de desconto.`);
-        // TODO: Implementar desconto no total
+        currentDiscount = COUPONS[code];
+        appliedCoupon = code;
+        updateCheckoutTotals();
+        alert(`Cupom "${code}" aplicado com sucesso!`);
     } else {
+        currentDiscount = 0;
+        appliedCoupon = '';
+        updateCheckoutTotals();
         alert('Cupom inválido ou expirado.');
     }
 }
@@ -463,11 +503,13 @@ function buildOrderData() {
     const payment   = document.querySelector('input[name="payment"]:checked')?.value || '';
     const subtotal  = cart.reduce((acc, i) => acc + i.price * i.quantity, 0);
     const fee       = orderType === 'delivery' ? DELIVERY_FEE : 0;
-    let total       = subtotal + fee;
+    const discountAmount = subtotal * currentDiscount;
+    let total       = subtotal - discountAmount + fee;
     let creditFee   = 0;
     if (payment === 'credito') { creditFee = total * CREDIT_FEE_PERCENT; total += creditFee; }
 
     return {
+        orderId:    currentOrderId,
         name:       get('f-name'),
         phone:      get('f-phone'),
         email:      get('f-email'),
@@ -485,16 +527,22 @@ function buildOrderData() {
             cidade:      get('f-cidade'),
             referencia:  get('f-referencia'),
         },
-        subtotal, fee, creditFee, total,
+        subtotal, fee, discountAmount, appliedCoupon, creditFee, total,
         items: cart,
     };
 }
 
 function buildWhatsAppMessage(d) {
-    const payLabels = { pix: 'PIX', dinheiro: 'Dinheiro', debito: 'Débito - Maquininha', credito: 'Crédito - Maquininha (+6%)' };
+    const payLabels = { 
+        pix: 'PIX', 
+        dinheiro: 'Dinheiro', 
+        debito: 'Débito - Maquininha', 
+        credito: 'Crédito - Maquininha (+6%)',
+        pagseguro: 'PagSeguro - Cartão Online'
+    };
     const typeLabel = d.orderType === 'delivery' ? '🚚 Delivery' : '🏠 Retirada';
 
-    let msg = `🍬 *Novo Pedido — Doces e Bolos Trufados*\n\n`;
+    let msg = `🍬 *Pedido ${d.orderId} — Doces e Bolos Trufados*\n\n`;
     msg += `👤 *Nome:* ${d.name}\n`;
     msg += `📱 *Telefone:* ${d.phone}\n`;
     msg += `📧 *E-mail:* ${d.email}\n`;
@@ -510,12 +558,16 @@ function buildWhatsAppMessage(d) {
 
     msg += `\n─────────────────────\n`;
     msg += `💰 *Subtotal:* R$ ${fmt(d.subtotal)}\n`;
+    if (d.discountAmount > 0) msg += `🎫 *Desconto (${d.appliedCoupon}):* -R$ ${fmt(d.discountAmount)}\n`;
     if (d.fee > 0)        msg += `🚚 *Taxa de entrega:* R$ ${fmt(d.fee)}\n`;
     if (d.creditFee > 0)  msg += `💳 *Acréscimo crédito (6%):* R$ ${fmt(d.creditFee)}\n`;
     msg += `⭐ *TOTAL: R$ ${fmt(d.total)}*\n`;
 
     if (d.payment === 'pix') {
         msg += `\n💠 *Pagamento via PIX*\nChave: ${PIX_KEY}\n`;
+    }
+    if (d.payment === 'pagseguro') {
+        msg += `\n🔗 *Link de Pagamento PagSeguro:*\n${PAGSEGURO_LINK}\n`;
     }
     if (d.payment === 'dinheiro' && d.troco) {
         msg += `\n💵 Troco para: ${d.troco}\n`;
